@@ -1,0 +1,43 @@
+usuarios = []
+
+def cadastrar_usuario():
+    nome = input("Digite o nome: ")
+    idade = input("Digite a idade: ")
+    
+    usuario = {
+        "nome": nome,
+        "idade": idade
+    }
+    
+    usuarios.append(usuario)
+    print("✅ Usuário cadastrado com sucesso!\n")
+
+def listar_usuarios():
+    if len(usuarios) == 0:
+        print("Nenhum usuário cadastrado.\n")
+    else:
+        print("\n📋 Lista de Usuários:")
+        for i, user in enumerate(usuarios, start=1):
+            print(f"{i}. Nome: {user['nome']} | Idade: {user['idade']}")
+        print()
+
+def menu():
+    while True:
+        print("=== SISTEMA DE CADASTRO ===")
+        print("1 - Cadastrar usuário")
+        print("2 - Listar usuários")
+        print("3 - Sair")
+        
+        opcao = input("Escolha uma opção: ")
+        
+        if opcao == "1":
+            cadastrar_usuario()
+        elif opcao == "2":
+            listar_usuarios()
+        elif opcao == "3":
+            print("Encerrando sistema...")
+            break
+        else:
+            print("Opção inválida!\n")
+
+menu()
